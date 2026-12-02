@@ -18,7 +18,8 @@ This repository is a toolkit, not an application: a small TypeScript library, tw
 - `npm run build` — compiles `src/` to `dist/`. `dist/` is committed (decision 0002): rebuild and commit it with every change to `src/`.
 - `npm run check:dist` — fails if `dist/` differs from a fresh build.
 - `npm run examples` — runs both worked examples offline through the built package and checks their verdicts; reports go to `examples/*/results/` (ignored).
-- `./scripts/validate.sh` — Skill frontmatter (portable to Claude Code and Codex), bundled file references, Markdown links, script syntax, shared copies, JSON, datasets, installer cases and eval scenario format.
+- `./scripts/validate.sh` — Skill frontmatter (portable to Claude Code and Codex), bundled file references, Markdown links, script syntax, shared copies, JSON, datasets, installer cases, eval scenario format and the site build.
+- `./scripts/build-site.sh [OUT]` — builds the GitHub Pages site from `site/`, `examples/README.md` and the example reports into `OUT` (default `_site/`, ignored). Run `npm run examples` first. `validate.sh` runs it when the reports exist; `.github/workflows/pages.yml` deploys it from `main`.
 - `./scripts/sync-shared.sh [--check]` — copies the files each Skill lists in `shared.txt` from `shared/` into the Skill. Run after editing anything in `shared/`.
 - `./scripts/install.sh [--project DIR] [--dry-run] [--claude-only | --codex-only] [--uninstall]` — links or copies the Skills. Do not run it without `--dry-run` unless the user asks.
 - `./scripts/test-install.sh` — installer regression cases in temporary directories.

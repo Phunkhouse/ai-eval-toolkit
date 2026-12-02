@@ -80,7 +80,18 @@ for scenario in "$repo_dir"/evals/scenarios/*.md; do
   grep -q '^## Rubric' "$scenario" || fail "Scenario without '## Rubric': $scenario"
 done
 
-printf 'Validated %s Skill(s), Markdown links, script syntax, shared copies, JSON, datasets, installer and eval scenarios.\n' "$count"
+# The project site builds, with every file it references and every report it loads.
+# The reports come from `npm run examples`, which `npm run verify` runs first; without them the check is skipped.
+if [[ -f "$repo_dir/examples/support-triage/results/prompt-v1/report.md" ]]; then
+  site_tmp="$(mktemp -d)"
+  trap 'rm -rf -- "$site_tmp"' EXIT
+  bash "$script_dir/build-site.sh" "$site_tmp/site" >/dev/null || fail "The site does not build: ./scripts/build-site.sh"
+  site_checked=' and the site build'
+else
+  site_checked=' (site build skipped: run npm run examples first)'
+fi
+
+printf 'Validated %s Skill(s), Markdown links, script syntax, shared copies, JSON, datasets, installer and eval scenarios%s.\n' "$count" "$site_checked"
 if git -C "$repo_dir" rev-parse --verify HEAD >/dev/null 2>&1; then
   printf 'Toolkit commit: %s\n' "$(git -C "$repo_dir" rev-parse HEAD)"
   if [[ -n "$(git -C "$repo_dir" status --porcelain --untracked-files=normal)" ]]; then

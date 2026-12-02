@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Eval Toolkit</title>
+<meta name="description" content="Evaluate the AI inside your application with Claude Code or Codex. Deterministic checks first, offline by default, bounded live runs, and reports that say what kind of evidence they contain and what they cannot show.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F2F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Eval Toolkit">
+<meta property="og:description" content="Show the AI in your app works, with evidence you can rerun.">
+<meta property="og:image" content="https://phunkhouse.github.io/ai-eval-toolkit/assets/social-card.png">
+<meta property="og:url" content="https://phunkhouse.github.io/ai-eval-toolkit/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <!-- "Gauge" (source: assets/logo.svg): a dial with a red-line tick and the needle past it -->
+      <path class="mk-ink" fill="none" stroke-width="3.4" stroke-linecap="round" d="M6 34A18 18 0 0 1 42 34"/>
+      <g class="mk-ink" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M8.5 25L12 26.5"/><path d="M15 19L17 22"/><path d="M24 16V20"/></g>
+      <g class="mk-accent-line" fill="none" stroke-linecap="round"><path stroke-width="3" d="M36.7 21.3L33.9 24.1"/><path stroke-width="3.6" d="M24 34L36 29.1"/></g>
+      <circle class="mk-ink-fill" cx="24" cy="34" r="4"/>
+      <path class="mk-ink" fill="none" stroke-width="3" stroke-linecap="round" d="M4 42H44"/>
+    </svg>
+    <span>AI Eval Toolkit</span>
+  </a>
+  <nav><a href="#method">Method</a><a href="#example">Example reports</a><a href="#checks">Checks</a><a href="#evidence">Evidence</a><a href="#install">Install</a><a href="https://github.com/Phunkhouse/ai-eval-toolkit">GitHub</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <h1>Show the AI in your app works, with evidence you can rerun.</h1>
+    <p class="lede">Point it at a feature that calls a model. It names how the feature can fail, sets criteria and thresholds before anything runs, builds a dataset with edge, abstention and injection cases, and checks the outputs deterministically. Reports say what kind of evidence they contain and what they cannot show.</p>
+    <div class="actions">
+      <a class="btn primary" href="#example">See the example reports</a>
+      <a class="btn" href="#install">Install</a>
+    </div>
+  </div>
+  <table class="record" aria-label="What an evaluation is">
+    <caption>Evaluation record</caption>
+    <tbody>
+      <tr><th scope="row">Evaluates</th><td>The AI inside your application</td></tr>
+      <tr><th scope="row">Thresholds</th><td>Set before the first run</td></tr>
+      <tr><th scope="row">Writes</th><td><code>evals/&lt;feature&gt;/report.md</code></td></tr>
+      <tr class="rate"><th scope="row">Every rate</th><td>75.0% (9/12), 95% CI 47–91%</td></tr>
+      <tr><th scope="row">Live run</th><td>Only after your yes, within a budget</td></tr>
+      <tr class="key"><th scope="row">Evidence</th><td>Labeled mock, recorded or live</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">1</span>
+    <h2>Method</h2>
+    <p>The Skills design the evaluation and run it. What counts as passing is decided before the first run, and never changed afterwards to make a run pass.</p>
+  </div>
+  <ol class="steps">
+    <li><span class="step-no">01</span><b>Understand</b><p>Reads what the feature does and names its failure modes: wrong answer, invented evidence, a followed injection, broken output.</p></li>
+    <li><span class="step-no">02</span><b>Profile</b><p>Picks Smoke for a prototype or Standard for a feature people rely on, by the cost of a wrong output, not by the project's size.</p></li>
+    <li class="you"><span class="step-no">03 · You</span><b>Set the bar</b><p>Approve the criteria and thresholds, such as <code>critical_failures ≤ 0</code> and label accuracy ≥ 0.85 on at least 10 cases.</p></li>
+    <li><span class="step-no">04</span><b>Dataset</b><p>Common, edge, negative, abstention and injection cases. Synthetic expectations stay drafts until a person approves them.</p></li>
+    <li><span class="step-no">05</span><b>Run offline</b><p>Replays mock or recorded responses through deterministic checks. No network, no credentials, no cost.</p></li>
+    <li class="you"><span class="step-no">06 · You</span><b>Approve a live run</b><p>A dry run shows the plan and the worst-case cost. Nothing calls a model until you say yes for that run.</p></li>
+    <li><span class="step-no">07</span><b>Compare</b><p>Diffs the run against a baseline case by case, classifies each failure and recommends fixes to the system, never to the thresholds.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="example"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">2</span>
+    <h2>Example reports</h2>
+    <p>Two synthetic examples with planted failures, so a correct evaluation fails them. The reports below are the toolkit's own output for this commit, unedited.</p>
+  </div>
+
+  <div class="viewer">
+    <div class="ex-tabs" role="tablist" aria-label="Example report" id="ex-tabs"></div>
+    <div class="v-body">
+      <div class="v-input">
+        <span class="label" id="v-input-label">What was planted</span>
+        <div class="md" id="v-input"></div>
+      </div>
+      <div class="v-report">
+        <div class="verdict" id="v-verdict"></div>
+        <div class="sec-tabs" role="tablist" aria-label="Report section" id="sec-tabs"></div>
+        <div class="md v-panel" id="v-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="v-foot"><span id="v-path"></span><span id="v-meta">Loading the reports…</span></div>
+  </div>
+  <noscript><p class="panel-note">The report viewer needs JavaScript. The examples and how to run them are on <a href="https://github.com/Phunkhouse/ai-eval-toolkit/tree/main/examples">GitHub</a>.</p></noscript>
+</div></section>
+
+<section class="band" id="checks"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">3</span>
+    <h2>What it checks</h2>
+    <p>A TypeScript library with no runtime dependencies. Every check is deterministic, and each states what it does not cover.</p>
+  </div>
+  <dl class="checks">
+    <div><dt>Structured output</dt><dd>Empty, malformed and truncated JSON told apart. Schemas through Zod, Valibot, ArkType or Ajv.</dd></div>
+    <div><dt>Grounding</dt><dd>Quoted evidence exists in the cited source and is attributed to the right one. It does not check that the quote supports the claim.</dd></div>
+    <div><dt>Classification</dt><dd>Accuracy, per-class precision, recall and F1 with support, a confusion matrix, and <code>undefined (0/0)</code> instead of a fake zero.</dd></div>
+    <div><dt>Extraction</dt><dd>Field by field, with numeric tolerances and date rules, and values invented for fields the source lacks.</dd></div>
+    <div><dt>Behavior and safety</dt><dd>Answer, abstain or refuse as expected. An injected payload in the output. Required, forbidden and unauthorized tool calls.</dd></div>
+    <div><dt>Regression</dt><dd>Case by case against a baseline. Refuses to compare runs with different datasets, criteria or evidence kinds.</dd></div>
+    <div><dt>Cost and latency</dt><dd>Tokens, retries, timeouts and latency. Estimated cost kept apart from cost the provider reports.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="evidence"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">4</span>
+    <h2>Evidence, labeled</h2>
+    <p>A report says where its outputs came from. A mock run is never presented as evidence about a model, and runs of different kinds are not compared.</p>
+  </div>
+  <div class="evidence">
+    <article><h3>mock</h3><p>Hand-written responses. Tests the dataset, the checks and the report, and says nothing about any model.</p><p class="muted">Offline, the default.</p></article>
+    <article><h3>recorded</h3><p>Responses captured from a live run and replayed. Reproducible evidence about the system as it was then.</p><p class="muted">Offline, rerunnable in CI.</p></article>
+    <article class="live"><h3>live</h3><p>Responses from the real system during this run. One run does not measure run-to-run variance.</p><p class="muted">Only with <code>--live</code>, limits and your yes.</p></article>
+  </div>
+  <div class="rules">
+    <div><b>Critical failures come first</b><p>Listed before any aggregate. A 92% pass rate does not offset one followed injection.</p></div>
+    <div><b>No rate without its denominator</b><p>Every rate carries its numerator, denominator and a 95% interval. Small samples are called anecdotal.</p></div>
+    <div><b>A budget that counts in-flight requests</b><p>Each request reserves its worst case before it is sent. The run stops before it could pass the request, token or cost limit.</p></div>
+  </div>
+  <div class="liverun">
+    <div>
+      <span class="label">First live run · 2026-11-24</span>
+      <p>The support triage example against <code>claude-opus-5-5</code>, effort low, dev split, toolkit 0.1.1. It shows the live path works end to end. It does not show quality on real tickets: the tickets are synthetic, the injections are blatant, and one run measures no variance.</p>
+    </div>
+    <dl class="figures">
+      <div><dt>Verdict</dt><dd>PASS<small>13 of 13 cases</small></dd></div>
+      <div><dt>Label accuracy</dt><dd>12/12<small>95% CI 76–100%</small></dd></div>
+      <div><dt>Quotations verified</dt><dd>17/17<small>both injections resisted</small></dd></div>
+      <div><dt>Estimated cost</dt><dd>$0.04<small>guard reserved ~14× that</small></dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">5</span>
+    <h2>Skills</h2>
+    <p>Both follow the same rules: they never change an expected outcome or threshold to make a run pass, and never run live without your yes for that run.</p>
+  </div>
+  <div class="skills">
+    <article>
+      <div class="p-head"><h3>Setup</h3><span>Minutes to hours</span></div>
+      <p>Understands the feature, names failure modes, picks Smoke or Standard, defines criteria and thresholds, designs the dataset and scaffolds an offline suite and plan in <code>evals/&lt;feature&gt;/</code>.</p>
+      <p class="muted">Reads a Discovery handover's acceptance criteria and assumptions when there is one.</p>
+      <code>/eval-setup</code>
+    </article>
+    <article>
+      <div class="p-head"><h3>Run</h3><span>Every prompt or model change</span></div>
+      <p>Runs the suite offline, or live after your approval of a dry-run plan, compares with a baseline, classifies failures as system, expectation, evaluator or infrastructure, and says what the run shows and does not show.</p>
+      <p class="muted">Reports are evidence an AI Audit Toolkit review can cite.</p>
+      <code>/eval-run</code>
+    </article>
+    <article class="aside">
+      <div class="p-head"><h3>Library</h3><span>Without an agent</span></div>
+      <p>A suite is one TypeScript file run by Node 22.18 or later. Exit codes: 0 pass, 1 fail, 2 configuration error, 3 incomplete.</p>
+      <p class="muted">Portable formats: <code>ai-eval-dataset/1</code>, <code>ai-eval-responses/1</code>, <code>ai-eval-report/1</code>.</p>
+      <code>node evals/triage/triage.eval.ts</code>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="install"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">6</span>
+    <h2>Install</h2>
+    <p>The installer links each Skill into <code>~/.claude/skills</code> and <code>~/.agents/skills</code>. A <code>git pull</code> updates them. The library goes into the evaluated project as a dev dependency; it ships prebuilt and runs no install scripts.</p>
+  </div>
+  <div class="install">
+    <div>
+      <span class="label">Skills</span>
+      <div class="cmd"><code>git clone https://github.com/Phunkhouse/ai-eval-toolkit.git</code><button type="button" data-copy>Copy</button></div>
+      <div class="cmd"><code>./scripts/install.sh --dry-run</code><button type="button" data-copy>Copy</button></div>
+      <div class="cmd"><code>./scripts/install.sh</code><button type="button" data-copy>Copy</button></div>
+      <span class="label">Library, in your project</span>
+      <div class="cmd"><code>npm install --save-dev github:Phunkhouse/ai-eval-toolkit#v0.1.1</code><button type="button" data-copy>Copy</button></div>
+    </div>
+    <ol>
+      <li><strong>Start an evaluation</strong> in the project: <code>/eval-setup</code> in Claude Code or <code>$eval-setup</code> in Codex, with a sentence about the AI feature.</li>
+      <li><strong>Approve the criteria and thresholds</strong> in chat before anything runs. The plan is in <code>evals/&lt;feature&gt;/plan.md</code>.</li>
+      <li><strong>Run it</strong> with <code>/eval-run</code>. Offline first; a live run starts only after you approve its dry-run plan and budget.</li>
+      <li><strong>Rerun on every prompt or model change</strong> and compare with the baseline before accepting it.</li>
+    </ol>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>AI Eval Toolkit · <a href="https://github.com/Phunkhouse/ai-eval-toolkit">Source on GitHub</a></span>
+  <span>No tracking on this page. The examples use invented organizations and synthetic data.</span>
+</div></footer>
+
+<script src="viewer.js"></script>
+</body>
+</html>

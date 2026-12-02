@@ -2,6 +2,8 @@
 
 Evaluate the AI inside your application with Claude Code or Codex. It helps answer one question: **does this AI functionality behave reliably enough for its intended use, and can we show it with reproducible evidence?**
 
+Project site, with the example reports: <https://phunkhouse.github.io/ai-eval-toolkit/>
+
 It is a small TypeScript library with no runtime dependencies, plus two agent Skills. Deterministic checks come first, everything runs offline by default, live runs against a real model are explicit and bounded, and reports say what kind of evidence they contain and what they cannot show.
 
 ## What it checks
