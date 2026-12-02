@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Project site on GitHub Pages (`site/`), in the style of the other toolkits' sites: the method, a viewer for the example reports generated for each commit, the checks, the evidence kinds, the Skills and install steps. New Gauge logo, favicon, touch icon and social card. `scripts/build-site.sh` builds it into `_site/`, `validate.sh` checks the build when the example reports exist, and `.github/workflows/pages.yml` deploys it from `main`.
+
 ## 0.1.1 — 2026-11-24
 
 Found by the first real live run, which had no API credentials: every request failed, and the run retried until the cost limit stopped it.

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- "Gauge": a half dial with a red-line tick, the needle past it in the accent. Instrument, not impression. -->
+  <style>
+    .ink { stroke: #1A1820; } .ink-fill { fill: #1A1820; } .accent { stroke: #7A2E8E; }
+    @media (prefers-color-scheme: dark) { .ink { stroke: #ECE9F0; } .ink-fill { fill: #ECE9F0; } .accent { stroke: #D9A0EA; } }
+  </style>
+  <path class="ink" fill="none" stroke-width="3.4" stroke-linecap="round" d="M6 34A18 18 0 0 1 42 34"/>
+  <g class="ink" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M8.5 25L12 26.5"/><path d="M15 19L17 22"/><path d="M24 16V20"/></g>
+  <g class="accent" fill="none" stroke-linecap="round"><path stroke-width="3" d="M36.7 21.3L33.9 24.1"/><path stroke-width="3.6" d="M24 34L36 29.1"/></g>
+  <circle class="ink-fill" cx="24" cy="34" r="4"/>
+  <path class="ink" fill="none" stroke-width="3" stroke-linecap="round" d="M4 42H44"/>
+</svg>
